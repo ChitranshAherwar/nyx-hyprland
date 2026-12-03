@@ -94,10 +94,14 @@
     "tooltip": "false"
   },
   "pulseaudio": {
-    "format": " {volume}% ",
+    "format": "{icon} {volume}% ",
+    "format-muted": "󰝟 ",
+    "format-icons": {
+        "default": ["󰕿", "󰖀", "󰕾"]
+    },
     "scroll-step": 2,
     "on-click": "pavucontrol"
-  },
+},
   "custom/bluetooth": {
     "exec": "echo \"󰂯 \"",
     "interval": 0,
@@ -113,12 +117,16 @@
   "on-click": "~/.config/waybar/scripts/transparency.sh toggle",
   "tooltip": true
 },
-  "network": {
-    "format": "󰖩 ",
-    "tooltip-format": "{essid}",
+"network": {
+    "format-wifi": "󰖩 ",
+    "format-ethernet": "󰈀 ",
+    "format-disconnected": "󰖪 ",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}",
+    "tooltip-format-disconnected": "Disconnected",
     "interval": 2,
     "on-click": "kitty -e nmtui"
-  },
+},
   "battery": {
   "states": {
     "good": 80,

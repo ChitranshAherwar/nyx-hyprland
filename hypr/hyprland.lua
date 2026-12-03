@@ -283,6 +283,11 @@ hl.gesture({
     workspace_name = "scratchpad",
 })
 
+hl.bind(
+    "SUPER + S",
+    hl.dsp.workspace.toggle_special("scratchpad")
+)
+
 -- ============================================================
 -- PROGRAMS
 -- ============================================================
@@ -407,13 +412,15 @@ hl.bind("SUPER + SHIFT + 0", hl.dsp.window.move({ workspace = "10" }))
 
 hl.bind(
     "XF86AudioRaiseVolume",
-    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+    hl.dsp.exec_cmd(
+        "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && pw-play ~/.config/hypr/sounds/Pop.aiff"
+    ),
     { repeating = true, locked = true }
 )
 
 hl.bind(
     "XF86AudioLowerVolume",
-    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && pw-play ~/.config/hypr/sounds/Pop.aiff"),
     { repeating = true, locked = true }
 )
 
